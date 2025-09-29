@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider de Proyectos - MacroLED</title>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <style>
+        /* ===========================================
+            ESTILOS GENERALES
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* ===========================================
+            ESTILOS DEL SLIDER
+        ============================================ */
+        .section-project {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        
+        .section-spacing {
+            padding: 40px 20px;
+        }
+        
+        .swiper-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .swiper-slide {
+            overflow: hidden;
+            transform: scale(0.92) !important;
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .swiper-slide-active {
+            opacity: 1;
+            z-index: 1;
+            transform: scale(1) !important;
+        }
+        
+        .swiper-slide-active img {
+            opacity: 100%;
+        }
+        
+        .slider-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .swiper-slide-active .slider-text {
+            opacity: 1;
+        }
+        
+        /* ===========================================
+            BOTONES DE NAVEGACIÓN
+        ============================================ */
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            color: #333;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: rgba(255,255,255,1);
+            transform: scale(1.1);
+        }
+        
+        /* Ocultar las flechas por defecto de Swiper */
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            display: none;
+        }
+        
+        /* Estilos para nuestros SVG personalizados */
+        .swiper-button-next svg,
+        .swiper-button-prev svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* ===========================================
+            PAGINACIÓN
+        ============================================ */
+        .swiper-pagination {
+            bottom: 20px !important;
+        }
+        
+        .swiper-pagination-bullet {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: rgba(255,255,255,0.5);
+            margin: 0 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .swiper-pagination-bullet.swiper-pagination-bullet-active {
+            background: #88F452;
+            transform: scale(1.2);
+        }
+        
+        /* ===========================================
+            RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            .swiper-container {
+                height: 300px;
+            }
+            
+            .slider-text {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+            
+            .swiper-button-next,
+            .swiper-button-prev {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .swiper-container {
+                height: 250px;
+            }
+            
+            .slider-text {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+        
+        /* ===========================================
+            TÍTULO DE LA SECCIÓN
+        ============================================ */
+        .section-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================================
+        SLIDER DE PROYECTOS
+    ============================================ -->
+    <div class="container">
+        <section class="section-project">
+            <div class="section-spacing">
+                <h2 class="section-title">Nuestros Proyectos</h2>
+                <p class="section-subtitle">Descubre algunos de nuestros trabajos más destacados en iluminación LED</p>
+                
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                        <!-- Proyecto 1 -->
+                        <div class="swiper-slide">
+                            <img loading="lazy" 
+                                 src="https://cdn.prod.website-files.com/65f1fdd7248b6709fdebe904/68c088762f5b4f276b002a8e_slider2.png" 
+                                 alt="Proyecto de iluminación LED comercial">
+                            <div class="slider-text">Proyecto Comercial</div>
+                        </div>
+                        
+                        <!-- Proyecto 2 -->
+                        <div class="swiper-slide">
+                            <img loading="lazy" 
+                                 src="https://cdn.prod.website-files.com/65f1fdd7248b6709fdebe904/68c088762f5b4f276b002a85_slider.png" 
+                                 alt="Iluminación LED residencial">
+                            <div class="slider-text">Proyecto Residencial</div>
+                        </div>
+                        
+                        <!-- Proyecto 3 -->
+                        <div class="swiper-slide">
+                            <img loading="lazy" 
+                                 src="https://cdn.prod.website-files.com/65f1fdd7248b6709fdebe904/68c088762f5b4f276b002a88_slider1.png" 
+                                 alt="Sistema de iluminación LED industrial">
+                            <div class="slider-text">Proyecto Industrial</div>
+                        </div>
+                        
+                        <!-- Proyecto 4 -->
+                        <div class="swiper-slide">
+                            <img loading="lazy" 
+                                 src="https://cdn.prod.website-files.com/65f1fdd7248b6709fdebe904/68c088762f5b4f276b002a91_slider3.png" 
+                                 alt="Iluminación LED arquitectónica">
+                            <div class="slider-text">Proyecto Arquitectónico</div>
+                        </div>
+                        
+                        <!-- Proyecto 5 -->
+                        <div class="swiper-slide">
+                            <img loading="lazy" 
+                                 src="https://cdn.prod.website-files.com/65f1fdd7248b6709fdebe904/68c088762f5b4f276b002a8b_slider4.png" 
+                                 alt="Iluminación LED exterior">
+                            <div class="slider-text">Iluminación Exterior</div>
+                        </div>
+                        
+                        <!-- Proyecto 6 -->
+                        <div class="swiper-slide">
+                            <img loading="lazy" 
+                                 src="https://cdn.prod.website-files.com/65f1fdd7248b6709fdebe904/68c088762f5b4f276b002a82_slider5.png" 
+                                 alt="Sistema LED inteligente">
+                            <div class="slider-text">Sistema Inteligente</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botones de navegación -->
+                    <div class="swiper-button-next">
+                        <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.875 3.75L13.125 10L6.875 16.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    
+                    <div class="swiper-button-prev">
+                        <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13.125 16.25L6.875 10L13.125 3.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Paginación -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===========================================
+        SCRIPTS
+    ============================================ -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        // Inicializar Swiper
+        const swiperMulti = new Swiper('.swiper-container', {
+            // Configuración básica
+            centeredSlides: true,
+            loop: true,
+            speed: 800,
+            spaceBetween: 40,
+            
+            // Autoplay
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            
+            // Navegación
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            
+            // Paginación
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            
+            // Responsive breakpoints
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 20
+                },
+                480: {
+                    slidesPerView: 2,
+                    spaceBetween: 20
+                },
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 25
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30
+                }
+            },
+            
+            // Efectos adicionales
+            effect: 'slide',
+            grabCursor: true,
+            
+            // Callbacks
+            on: {
+                init: function () {
+                    console.log('Slider inicializado correctamente');
+                },
+                slideChange: function () {
+                    console.log('Slide cambiado a:', this.activeIndex);
+                }
+            }
+        });
+        
+        // Pausar autoplay al hacer hover
+        const swiperContainer = document.querySelector('.swiper-container');
+        
+        swiperContainer.addEventListener('mouseenter', () => {
+            swiperMulti.autoplay.stop();
+        });
+        
+        swiperContainer.addEventListener('mouseleave', () => {
+            swiperMulti.autoplay.start();
+        });
+        
+        // Agregar efectos de teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                swiperMulti.slidePrev();
+            } else if (e.key === 'ArrowRight') {
+                swiperMulti.slideNext();
+            }
+        });
+    </script>
+</body>
+</html>

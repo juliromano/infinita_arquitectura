@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ===========================================
+        META TAGS Y CONFIGURACIÓN BÁSICA
+    ============================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Where Innovation Meets Structure - Blog Infinita Arquitectura</title>
+    <meta name="description" content="Exploramos las últimas tendencias en arquitectura sostenible y cómo los nuevos materiales y tecnologías están revolucionando la construcción moderna.">
+    <meta name="keywords" content="arquitectura sostenible, innovación arquitectónica, materiales construcción, tecnología BIM, diseño moderno">
+    
+    <!-- Open Graph Meta Tags para redes sociales -->
+    <meta property="og:title" content="Where Innovation Meets Structure - Infinita Arquitectura">
+    <meta property="og:description" content="Exploramos las últimas tendencias en arquitectura sostenible y cómo los nuevos materiales y tecnologías están revolucionando la construcción moderna.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://infinitaarquitectura.com/blog/where-innovation-meets-structure">
+    <meta property="og:image" content="img/portada/bg1.jpg">
+    
+    <!-- Favicon -->
+    <link href="img/infinita_head.jpg" rel="shortcut icon" type="image/jpeg">
+    
+    <!-- ===========================================
+        GOOGLE FONTS - Preload para mejor rendimiento
+    ============================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    
+    <!-- ===========================================
+        STYLESHEETS - Ordenados por prioridad
+    ============================================ -->
+    <!-- CSS Framework y librerías externas -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS personalizado - Debe ir al final para sobrescribir estilos -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Estilos específicos para el artículo -->
+    <style>
+        /* ===========================================
+            ESTILOS ESPECÍFICOS DEL ARTÍCULO
+        ============================================ */
+        
+        /* Sección del artículo */
+        .article-section {
+            padding: 120px 0 80px;
+            background: #fafafa;
+            min-height: 100vh;
+        }
+        
+        /* Contenedor principal */
+        .article-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background: none;
+            padding: 0;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb-item {
+            color: #666;
+        }
+        
+        .breadcrumb-item.active {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .breadcrumb-item a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: #764ba2;
+        }
+        
+        /* ===========================================
+            HEADER DEL ARTÍCULO
+        ============================================ */
+        .article-header {
+            background: white;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        /* Categoría */
+        .article-category {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Título principal */
+        .article-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        /* Meta información */
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+        
+        .article-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .article-meta-item i {
+            color: #667eea;
+        }
+        
+        /* Imagen destacada */
+        .article-featured-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            transition: transform 0.3s ease;
+        }
+        
+        .article-featured-image:hover {
+            transform: scale(1.02);
+        }
+        
+        /* ===========================================
+            CONTENIDO DEL ARTÍCULO
+        ============================================ */
+        .article-content {
+            background: white;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .article-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin: 40px 0 20px;
+            line-height: 1.3;
+        }
+        
+        .article-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin: 30px 0 15px;
+            line-height: 1.4;
+        }
+        
+        .article-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        
+        .article-content ul,
+        .article-content ol {
+            margin: 25px 0;
+            padding-left: 30px;
+        }
+        
+        .article-content li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        /* Cita destacada */
+        .article-quote {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 30px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #333;
+            position: relative;
+        }
+        
+        .article-quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: #667eea;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+        
+        /* Imagen en el contenido */
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 30px 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .article-image:hover {
+            transform: scale(1.02);
+        }
+        
+        /* ===========================================
+            TAGS Y COMPARTIR
+        ============================================ */
+        .article-footer {
+            background: white;
+            padding: 40px 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .article-tags {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .article-tags-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag-item {
+            background: #f8f9fa;
+            color: #333;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+        
+        .tag-item:hover {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Botones de compartir */
+        .article-share {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .share-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .share-btn.facebook { background: #3b5998; }
+        .share-btn.twitter { background: #1da1f2; }
+        .share-btn.linkedin { background: #0077b5; }
+        .share-btn.whatsapp { background: #25d366; }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* ===========================================
+            ARTÍCULOS RELACIONADOS
+        ============================================ */
+        .related-articles {
+            background: white;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .related-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .related-card {
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .related-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .related-card:hover .related-image {
+            transform: scale(1.05);
+        }
+        
+        .related-content {
+            padding: 20px;
+        }
+        
+        .related-date {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .related-card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        
+        .related-excerpt {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* ===========================================
+            RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .article-container {
+                padding: 0 20px;
+            }
+            
+            .article-header,
+            .article-content,
+            .article-footer,
+            .related-articles {
+                padding: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .article-section {
+                padding: 100px 0 60px;
+            }
+            
+            .article-container {
+                padding: 0 15px;
+            }
+            
+            .article-header,
+            .article-content,
+            .article-footer,
+            .related-articles {
+                padding: 30px 20px;
+            }
+            
+            .article-title {
+                font-size: 2.2rem;
+            }
+            
+            .article-featured-image {
+                height: 300px;
+            }
+            
+            .article-content h2 {
+                font-size: 1.7rem;
+            }
+            
+            .article-content h3 {
+                font-size: 1.3rem;
+            }
+            
+            .article-content p {
+                font-size: 1rem;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .article-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            
+            .article-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .article-share {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================================
+        GOOGLE TAG MANAGER (noscript)
+    ============================================ -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PL6H63P"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    
+    <!-- ===========================================
+        PAGE PRELOADER
+    ============================================ -->
+    <div id="preloder" role="status" aria-label="Cargando página">
+        <div class="loader" aria-hidden="true"></div>
+    </div>
+
+    <!-- ===========================================
+        SKIP NAVIGATION (ACCESIBILIDAD)
+    ============================================ -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- ===========================================
+        HEADER / NAVEGACIÓN PRINCIPAL
+    ============================================ -->
+    <header class="header-area" role="banner">
+        <!-- Logo principal -->
+        <a href="index.html" class="logo-area" aria-label="Infinita Arquitectura - Ir al inicio">
+            <img class="logo_general" src="img/logo_infinita.svg" alt="Logo Infinita Arquitectura">
+            <img class="logo_responsive" src="img/infinita_responsive.svg" alt="Logo Infinita Arquitectura">
+        </a>
+        
+        <!-- Botón de menú móvil -->
+        <button class="nav-switch" 
+                aria-label="Abrir menú de navegación" 
+                aria-expanded="false"
+                aria-controls="main-navigation">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
+        
+        <!-- Navegación principal -->
+        <nav class="nav-menu" 
+             id="main-navigation"
+             role="navigation" 
+             aria-label="Navegación principal">
+            <ul role="menubar">
+                <li role="none">
+                    <a href="index.html#inicio" role="menuitem">Home</a>
+                </li>
+                <li role="none">
+                    <a href="index.html#sobreNosotros" role="menuitem">Sobre nosotros</a>
+                </li>
+                <li role="none">
+                    <a href="index.html#proyectos" role="menuitem">Proyectos</a>
+                </li>
+                <li role="none" class="active">
+                    <a href="blog.html#blog" role="menuitem" aria-current="page">Blog</a>
+                </li>
+                <li role="none">
+                    <a href="index.html#contacto" role="menuitem">Contacto</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===========================================
+        CONTENIDO PRINCIPAL
+    ============================================ -->
+    <main id="main-content" role="main">
+        
+        <!-- ===========================================
+            ARTÍCULO COMPLETO
+        ============================================ -->
+        <section class="article-section" id="article">
+            <div class="article-container">
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                        <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                        <li class="breadcrumb-item active">Where Innovation Meets Structure</li>
+                    </ol>
+                </nav>
+                
+                <!-- Header del artículo -->
+                <header class="article-header" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="article-category">Sostenibilidad</span>
+                    <h1 class="article-title">Where Innovation Meets Structure</h1>
+                    
+                    <div class="article-meta">
+                        <div class="article-meta-item">
+                            <i class="fa fa-calendar" aria-hidden="true"></i>
+                            <span>15 de Marzo, 2024</span>
+                        </div>
+                        <div class="article-meta-item">
+                            <i class="fa fa-user" aria-hidden="true"></i>
+                            <span>Equipo Infinita</span>
+                        </div>
+                        <div class="article-meta-item">
+                            <i class="fa fa-comments" aria-hidden="true"></i>
+                            <span>5 comentarios</span>
+                        </div>
+                        <div class="article-meta-item">
+                            <i class="fa fa-clock-o" aria-hidden="true"></i>
+                            <span>8 min de lectura</span>
+                        </div>
+                    </div>
+                    
+                    <img src="img/portada/bg1.jpg" alt="Arquitectura sostenible moderna" class="article-featured-image">
+                </header>
+                
+                <!-- Contenido del artículo -->
+                <article class="article-content" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+                    <p>
+                        La arquitectura contemporánea está experimentando una revolución sin precedentes. En Infinita Arquitectura, 
+                        creemos que el futuro de la construcción se basa en la intersección perfecta entre innovación tecnológica 
+                        y principios de diseño sostenible. Este enfoque no solo transforma la forma en que construimos, sino que 
+                        redefine completamente nuestra relación con el entorno construido.
+                    </p>
+                    
+                    <h2>La Evolución de los Materiales Sostenibles</h2>
+                    
+                    <p>
+                        Los materiales de construcción han evolucionado significativamente en las últimas décadas. Hoy en día, 
+                        disponemos de opciones que no solo son más eficientes energéticamente, sino que también contribuyen 
+                        positivamente al medio ambiente. Desde el hormigón reciclado hasta los paneles solares integrados, 
+                        cada elemento de construcción puede ser parte de una solución más grande.
+                    </p>
+                    
+                    <blockquote class="article-quote">
+                        "La verdadera innovación en arquitectura no consiste en crear edificios más altos o más llamativos, 
+                        sino en diseñar espacios que mejoren la calidad de vida de las personas mientras respetan el planeta."
+                    </blockquote>
+                    
+                    <h3>Tecnologías Emergentes en la Construcción</h3>
+                    
+                    <p>
+                        El uso de tecnologías como el Building Information Modeling (BIM) y la realidad virtual está 
+                        transformando la forma en que concebimos y ejecutamos proyectos arquitectónicos. Estas herramientas 
+                        nos permiten:
+                    </p>
+                    
+                    <ul>
+                        <li>Visualizar proyectos en 3D antes de la construcción</li>
+                        <li>Optimizar el uso de materiales y recursos</li>
+                        <li>Reducir errores y costos durante la construcción</li>
+                        <li>Mejorar la colaboración entre diferentes disciplinas</li>
+                    </ul>
+                    
+                    <img src="img/portada/bg2.jpg" alt="Tecnología BIM en arquitectura" class="article-image">
+                    
+                    <h3>Casos de Estudio: Proyectos Innovadores</h3>
+                    
+                    <p>
+                        En nuestros proyectos recientes en Canning y la zona norte de Buenos Aires, hemos implementado 
+                        sistemas de energía renovable integrados, sistemas de recolección de agua de lluvia y materiales 
+                        de construcción locales. Estos enfoques no solo reducen el impacto ambiental, sino que también 
+                        crean espacios más saludables y eficientes para nuestros clientes.
+                    </p>
+                    
+                    <h2>El Futuro de la Arquitectura Sostenible</h2>
+                    
+                    <p>
+                        Mirando hacia el futuro, vemos tres tendencias principales que definirán la arquitectura del 
+                        siglo XXI: la integración completa de sistemas inteligentes, el uso de materiales bio-basados 
+                        y el diseño adaptativo que responde a las necesidades cambiantes de los usuarios.
+                    </p>
+                    
+                    <p>
+                        En Infinita Arquitectura, seguimos comprometidos con la innovación constante, siempre buscando 
+                        nuevas formas de crear espacios que no solo sean hermosos y funcionales, sino que también 
+                        contribuyan positivamente al futuro de nuestro planeta.
+                    </p>
+                </article>
+                
+                <!-- Footer del artículo -->
+                <footer class="article-footer" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+                    <div class="article-tags">
+                        <span class="article-tags-label">Tags:</span>
+                        <div class="tag-list">
+                            <a href="#" class="tag-item">Arquitectura Sostenible</a>
+                            <a href="#" class="tag-item">Innovación</a>
+                            <a href="#" class="tag-item">Tecnología BIM</a>
+                            <a href="#" class="tag-item">Diseño Moderno</a>
+                            <a href="#" class="tag-item">Construcción</a>
+                        </div>
+                    </div>
+                    
+                    <div class="article-share">
+                        <span class="share-label">Compartir:</span>
+                        <div class="share-buttons">
+                            <button class="share-btn facebook" aria-label="Compartir en Facebook">
+                                <i class="fa fa-facebook" aria-hidden="true"></i>
+                            </button>
+                            <button class="share-btn twitter" aria-label="Compartir en Twitter">
+                                <i class="fa fa-twitter" aria-hidden="true"></i>
+                            </button>
+                            <button class="share-btn linkedin" aria-label="Compartir en LinkedIn">
+                                <i class="fa fa-linkedin" aria-hidden="true"></i>
+                            </button>
+                            <button class="share-btn whatsapp" aria-label="Compartir en WhatsApp">
+                                <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+                
+                <!-- Artículos relacionados -->
+                <section class="related-articles" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+                    <h2 class="related-title">Artículos Relacionados</h2>
+                    
+                    <div class="related-grid">
+                        <a href="blog.html" class="related-card">
+                            <img src="img/portada/bg3.jpeg" alt="Proyecto relacionado" class="related-image">
+                            <div class="related-content">
+                                <div class="related-date">10 de Marzo, 2024</div>
+                                <h3 class="related-card-title">Building the Future, One Blueprint at a Time</h3>
+                                <p class="related-excerpt">
+                                    Descubre las tendencias más innovadoras en diseño de interiores para este año.
+                                </p>
+                            </div>
+                        </a>
+                        
+                        <a href="blog.html" class="related-card">
+                            <img src="img/portada/bg4.jpg" alt="Proyecto relacionado" class="related-image">
+                            <div class="related-content">
+                                <div class="related-date">5 de Marzo, 2024</div>
+                                <h3 class="related-card-title">Technology Meets Architecture</h3>
+                                <p class="related-excerpt">
+                                    Cómo la tecnología BIM está transformando la arquitectura moderna.
+                                </p>
+                            </div>
+                        </a>
+                        
+                        <a href="blog.html" class="related-card">
+                            <img src="img/intro2.png" alt="Proyecto relacionado" class="related-image">
+                            <div class="related-content">
+                                <div class="related-date">28 de Febrero, 2024</div>
+                                <h3 class="related-card-title">Sustainable Design for Modern Living</h3>
+                                <p class="related-excerpt">
+                                    El proceso completo de diseño y construcción de una casa moderna.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===========================================
+        FOOTER
+    ============================================ -->
+    <footer class="text-center text-lg-start bg-body-tertiary text-muted bg-dark" role="contentinfo">
+        <section class="footer">
+            <div class="container text-center text-md-start mt-5 d-flex justify-content-between align-items-center footer_responsive">
+                <div class="row mt-3">
+                    <!-- Logo del footer -->
+                    <div class="col-md-0 col-lg-0 col-xl-0 mx-auto">
+                        <h6 class="text-uppercase fw-bold">
+                            <img class="logo_footer" src="img/logo_footer.svg" alt="Logo Infinita Arquitectura">
+                        </h6>
+                    </div>
+                </div>
+                
+                <!-- Información de contacto -->
+                <div class="col-md-5 col-lg-5 col-xl-5 mb-md-0 mb-4">
+                    <address>
+                        <p>
+                            <i class="fas fa-home me-3" aria-hidden="true"></i>
+                            Canning, Buenos Aires, Argentina
+                        </p>
+                        <p>
+                            <i class="fas fa-envelope me-3" aria-hidden="true"></i>
+                            <a href="mailto:arq.infinita@gmail.com">arq.infinita@gmail.com</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+        </section>
+    </footer>
+
+    <!-- ===========================================
+        SCRIPTS - Ordenados por dependencias
+    ============================================ -->
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/8514b8ee83.js" crossorigin="anonymous"></script>
+    
+    <!-- jQuery y dependencias -->
+    <script src="js/jquery-2.1.4.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    
+    <!-- AOS (Animate On Scroll) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar AOS con configuración
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true
+        });
+    </script>
+    
+    <!-- Script principal personalizado -->
+    <script src="js/main.js"></script>
+    
+    <!-- Script específico para el artículo -->
+    <script>
+        // Funcionalidad para los botones de compartir
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const platform = this.classList[1]; // facebook, twitter, etc.
+                const url = window.location.href;
+                const title = document.title;
+                
+                let shareUrl = '';
+                
+                switch(platform) {
+                    case 'facebook':
+                        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                        break;
+                    case 'twitter':
+                        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+                        break;
+                    case 'linkedin':
+                        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+                        break;
+                    case 'whatsapp':
+                        shareUrl = `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`;
+                        break;
+                }
+                
+                if (shareUrl) {
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                }
+            });
+        });
+        
+        // Efecto de scroll suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Animación de lectura (barra de progreso)
+        window.addEventListener('scroll', function() {
+            const article = document.querySelector('.article-content');
+            const articleTop = article.offsetTop;
+            const articleHeight = article.offsetHeight;
+            const windowHeight = window.innerHeight;
+            const scrollTop = window.pageYOffset;
+            
+            const progress = Math.min(100, Math.max(0, 
+                ((scrollTop + windowHeight - articleTop) / articleHeight) * 100
+            ));
+            
+            // Aquí podrías agregar una barra de progreso si lo deseas
+            console.log('Progreso de lectura:', Math.round(progress) + '%');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Simple - Infinita Arquitectura</title>
+    
+    <!-- Solo CSS puro, sin dependencias -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 2.5rem;
+        }
+
+        /* Filtros */
+        .filters {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 24px;
+            margin: 0 10px 10px 0;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #dcff81;
+            border-color: #dcff81;
+            color: #333;
+            transform: translateY(-2px);
+        }
+
+        /* Galería */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-auto-flow: dense;
+            grid-auto-rows: 200px;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Overlay hover */
+        .gallery-item::after {
+            content: '+';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(220, 255, 129, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: black;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-weight: 300;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Clases especiales */
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .lightbox-prev {
+            left: -60px;
+        }
+
+        .lightbox-next {
+            right: -60px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 250px;
+                gap: 10px;
+            }
+            
+            .gallery-item.wide,
+            .gallery-item.tall,
+            .gallery-item.large {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            
+            .lightbox-nav {
+                display: none;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+                margin: 0 5px 5px 0;
+            }
+        }
+
+        /* Estados de filtro */
+        .gallery-item.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Galería de Proyectos</h1>
+        
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="social">Social</button>
+            <button class="filter-btn" data-filter="viviendas">Viviendas</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+        </div>
+        
+        <!-- Galería -->
+        <div class="gallery" id="gallery">
+            <!-- Proyecto 1 - Ancho doble -->
+            <div class="gallery-item wide social" data-category="social">
+                <img src="img/portfolio/social/1.jpg" alt="Proyecto Social 1">
+            </div>
+            
+            <!-- Proyecto 2 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/8.jpg" alt="Proyecto Vivienda 8">
+            </div>
+            
+            <!-- Proyecto 3 - Normal -->
+            <div class="gallery-item social" data-category="social">
+                <img src="img/portfolio/social/2.jpg" alt="Proyecto Social 2">
+            </div>
+            
+            <!-- Proyecto 4 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/6.jpg" alt="Proyecto Vivienda 6">
+            </div>
+            
+            <!-- Proyecto 5 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/3.jpg" alt="Proyecto Vivienda 3">
+            </div>
+            
+            <!-- Proyecto 6 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/5.jpg" alt="Proyecto Vivienda 5">
+            </div>
+            
+            <!-- Proyecto 7 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/4.jpg" alt="Proyecto Vivienda 4">
+            </div>
+            
+            <!-- Proyecto 8 - Normal -->
+            <div class="gallery-item social" data-category="social">
+                <img src="img/portfolio/social/5.jpg" alt="Proyecto Social 5">
+            </div>
+            
+            <!-- Proyecto 9 - Normal -->
+            <div class="gallery-item social" data-category="social">
+                <img src="img/portfolio/social/3.jpg" alt="Proyecto Social 3">
+            </div>
+            
+            <!-- Proyecto 10 - Ancho doble (complejo deportivo) -->
+            <div class="gallery-item wide design social" data-category="design social">
+                <img src="img/portfolio/social/4.jpg" alt="Proyecto Social 4">
+            </div>
+            
+            <!-- Proyecto 11 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/8.jpg" alt="Proyecto Vivienda 8">
+            </div>
+            
+            <!-- Proyecto 12 - Normal -->
+            <div class="gallery-item social" data-category="social">
+                <img src="img/portfolio/social/2.jpg" alt="Proyecto Social 2">
+            </div>
+            
+            <!-- Proyecto 13 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/3.jpg" alt="Proyecto Vivienda 3">
+            </div>
+            
+            <!-- Proyecto 14 - Normal -->
+            <div class="gallery-item social" data-category="social">
+                <img src="img/portfolio/social/5.jpg" alt="Proyecto Social 5">
+            </div>
+            
+            <!-- Proyecto 15 - Normal -->
+            <div class="gallery-item viviendas" data-category="viviendas">
+                <img src="img/portfolio/viviendas/4.jpg" alt="Proyecto Vivienda 4">
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="closeBtn">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="prevBtn">‹</button>
+            <button class="lightbox-nav lightbox-next" id="nextBtn">›</button>
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-counter" id="counter">1 / 15</div>
+        </div>
+    </div>
+
+    <!-- JavaScript puro, sin dependencias -->
+    <script>
+        class SimpleGallery {
+            constructor() {
+                this.gallery = document.getElementById('gallery');
+                this.lightbox = document.getElementById('lightbox');
+                this.lightboxImg = document.getElementById('lightboxImg');
+                this.closeBtn = document.getElementById('closeBtn');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.counter = document.getElementById('counter');
+                this.filterBtns = document.querySelectorAll('.filter-btn');
+                this.items = document.querySelectorAll('.gallery-item');
+                this.currentIndex = 0;
+                this.visibleItems = [];
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupFilters();
+                this.setupLightbox();
+                this.updateVisibleItems();
+            }
+            
+            setupFilters() {
+                this.filterBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        // Remover active de todos
+                        this.filterBtns.forEach(b => b.classList.remove('active'));
+                        // Agregar active al clickeado
+                        e.target.classList.add('active');
+                        
+                        const filter = e.target.dataset.filter;
+                        this.filterItems(filter);
+                    });
+                });
+            }
+            
+            filterItems(filter) {
+                this.items.forEach(item => {
+                    const categories = item.dataset.category.split(' ');
+                    
+                    if (filter === 'all' || categories.includes(filter)) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+                
+                this.updateVisibleItems();
+            }
+            
+            updateVisibleItems() {
+                this.visibleItems = Array.from(this.items).filter(item => 
+                    !item.classList.contains('hidden')
+                );
+            }
+            
+            setupLightbox() {
+                // Abrir lightbox
+                this.items.forEach((item, index) => {
+                    item.addEventListener('click', () => {
+                        this.openLightbox(index);
+                    });
+                });
+                
+                // Cerrar lightbox
+                this.closeBtn.addEventListener('click', () => this.closeLightbox());
+                this.lightbox.addEventListener('click', (e) => {
+                    if (e.target === this.lightbox) this.closeLightbox();
+                });
+                
+                // Navegación
+                this.prevBtn.addEventListener('click', () => this.prevImage());
+                this.nextBtn.addEventListener('click', () => this.nextImage());
+                
+                // Teclado
+                document.addEventListener('keydown', (e) => {
+                    if (!this.lightbox.classList.contains('active')) return;
+                    
+                    switch(e.key) {
+                        case 'Escape':
+                            this.closeLightbox();
+                            break;
+                        case 'ArrowLeft':
+                            this.prevImage();
+                            break;
+                        case 'ArrowRight':
+                            this.nextImage();
+                            break;
+                    }
+                });
+            }
+            
+            openLightbox(index) {
+                this.currentIndex = index;
+                this.showImage();
+                this.lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            closeLightbox() {
+                this.lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            showImage() {
+                const currentItem = this.visibleItems[this.currentIndex];
+                const img = currentItem.querySelector('img');
+                
+                this.lightboxImg.src = img.src;
+                this.lightboxImg.alt = img.alt;
+                this.counter.textContent = `${this.currentIndex + 1} / ${this.visibleItems.length}`;
+            }
+            
+            prevImage() {
+                this.currentIndex = this.currentIndex > 0 
+                    ? this.currentIndex - 1 
+                    : this.visibleItems.length - 1;
+                this.showImage();
+            }
+            
+            nextImage() {
+                this.currentIndex = this.currentIndex < this.visibleItems.length - 1 
+                    ? this.currentIndex + 1 
+                    : 0;
+                this.showImage();
+            }
+        }
+        
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            new SimpleGallery();
+        });
+    </script>
+</body>
+</html>

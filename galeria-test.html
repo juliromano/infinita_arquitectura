@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Galería - Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="galeria-proyectos.css">
+    
+    <style>
+        /* CSS de prueba para verificar que se carga */
+        body {
+            background: #f5f5f5;
+            font-family: 'Barlow Condensed', sans-serif;
+        }
+        
+        .debug-info {
+            background: #333;
+            color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 5px;
+        }
+        
+        .test-image {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-info">
+        <h3>🔍 Debug Info</h3>
+        <p>Si ves este mensaje, el HTML se está cargando correctamente.</p>
+        <p>Revisa la consola del navegador (F12) para ver si hay errores de JavaScript.</p>
+    </div>
+
+    <!-- ===========================================
+        SECCIÓN DE PROYECTOS / PORTFOLIO
+    ============================================ -->
+    <section class="projects-section pt100" id="proyectos" role="main">
+        <div class="container pt50">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="section-title">
+                        <h2 class="titulo_h2">Proyectos</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+        GALERÍA DE PROYECTOS CON FILTROS
+    ============================================ -->
+    <div class="page-section">
+        <div class="container">
+            <!-- Filtros de categorías -->
+            <nav class="portfolio-filter" role="tablist" aria-label="Filtros de proyectos">
+                <button class="filter active" data-filter="*" role="tab" aria-selected="true" aria-controls="portfolio">
+                    Todos
+                </button>
+                <button class="filter" data-filter=".social" role="tab" aria-selected="false" aria-controls="portfolio">
+                    Social
+                </button>
+                <button class="filter" data-filter=".viviendas" role="tab" aria-selected="false" aria-controls="portfolio">
+                    Viviendas
+                </button>
+                <button class="filter" data-filter=".iden" role="tab" aria-selected="false" aria-controls="portfolio">
+                    Nosotros
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Galería de proyectos -->
+        <div class="portfolio-warp spad">
+            <div id="portfolio" role="tabpanel" aria-label="Galería de proyectos de arquitectura">
+                <div class="grid-sizer" aria-hidden="true"></div>
+                
+                <!-- Proyectos de prueba con colores -->
+                <article class="grid-item set-bg grid-wide social">
+                    <div class="test-image">Proyecto 1<br>Social</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto social en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg viviendas">
+                    <div class="test-image">Proyecto 2<br>Vivienda</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto de vivienda en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg social">
+                    <div class="test-image">Proyecto 3<br>Social</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto social en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg viviendas">
+                    <div class="test-image">Proyecto 4<br>Vivienda</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto de vivienda en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg grid-long viviendas">
+                    <div class="test-image">Proyecto 5<br>Vivienda Larga</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto de vivienda en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg social">
+                    <div class="test-image">Proyecto 6<br>Social</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto social en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg viviendas">
+                    <div class="test-image">Proyecto 7<br>Vivienda</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto de vivienda en detalle"></a>
+                </article>
+                
+                <article class="grid-item set-bg social">
+                    <div class="test-image">Proyecto 8<br>Social</div>
+                    <a class="img-popup" href="#" aria-label="Ver proyecto social en detalle"></a>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debug Info -->
+    <div class="debug-info">
+        <h3>📋 Checklist:</h3>
+        <ul>
+            <li>✅ HTML cargado</li>
+            <li>❓ CSS cargado (deberías ver estilos)</li>
+            <li>❓ JavaScript cargado (revisa consola)</li>
+            <li>❓ Filtros funcionando (haz clic en botones)</li>
+        </ul>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/jquery-2.1.4.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/magnific-popup.min.js"></script>
+    <script src="galeria-proyectos.js"></script>
+    
+    <script>
+        // Debug script
+        console.log('🔍 Debug Script ejecutándose...');
+        
+        $(document).ready(function() {
+            console.log('✅ jQuery cargado');
+            console.log('✅ Document ready');
+            
+            if (typeof $.fn.isotope !== 'undefined') {
+                console.log('✅ Isotope disponible');
+            } else {
+                console.error('❌ Isotope NO disponible');
+            }
+            
+            if (typeof $.fn.magnificPopup !== 'undefined') {
+                console.log('✅ Magnific Popup disponible');
+            } else {
+                console.error('❌ Magnific Popup NO disponible');
+            }
+        });
+    </script>
+</body>
+</html>
